@@ -157,7 +157,7 @@
                                         </div>
                                     </div>
                                     {% comment %} Asumimos que 'refactor' también está en analysis_data {% endcomment %}
-                                   {% if analysis_data.get('refactor') and analysis_data.get('refactor').get('refactor_list') %}
+                                   {% if analysis_data.refactor and analysis_data.refactor.refactor_list %}
                                         <button type="button" class="btn btn-primary" onclick="modalContentChange('duplicated-scripts-content-r')" style="margin-bottom: 2%;">
                                             {% trans 'Display all duplicates' %}
                                         </button>

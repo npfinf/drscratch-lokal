@@ -32,8 +32,8 @@ def save_analysis_in_file_db(request, zip_filename):
     filename = zip_filename.decode('utf-8')
     now = datetime.now()
     method = "project"
-    if request.POST['batch_id']:
-        batch_id = request.POST['batch_id']
+    if request.POST.get('batch_id'):
+        batch_id = request.POST.get('batch_id')
     else:
         batch_id = None
     if request.user.is_authenticated:
@@ -662,11 +662,13 @@ def analysis_by_upload(request, skill_points: dict, upload):
     with open(file_name, 'wb+') as destination:
         for chunk in upload.chunks():
             destination.write(chunk)
+    dict_analysis = None
     try:
         ext_type_project = None
-        analyze_project(request, file_name, filename_obj, ext_type_project, skill_points)
-    except Exception:
+        dict_analysis = analyze_project(request, file_name, filename_obj, ext_type_project, skill_points)
+    except Exception as e:
         traceback.print_exc()
+        dict_analysis = {'Error': 'analysis_failed', 'details': str(e)}
 
     del request.session['current_project_path']
     del filename_obj
@@ -674,6 +676,13 @@ def analysis_by_upload(request, skill_points: dict, upload):
     # Delete the uploaded file after processing if necessary
     if os.path.exists(file_name):
         os.remove(file_name)
+
+    if dict_analysis is None:
+        dict_analysis = {'Error': 'analysis_failed'}
+    dict_analysis.setdefault('filename', zip_filename)
+    dict_analysis.setdefault('dashboard_mode', request.POST.get('dashboard_mode', 'Default'))
+    dict_analysis.setdefault('multiproject', False)
+    return dict_analysis
 
 
 def analysis_by_url(request, url, skill_points: dict):
