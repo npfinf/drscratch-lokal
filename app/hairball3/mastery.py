@@ -132,10 +132,10 @@ class Mastery(Plugin):
 
         competence = ''
 
-        # finesse_lvl = max_points*36/45
-        advanced_lvl = max_points*27/45
-        proficient_lvl = max_points*18/45
-        developing_lvl = max_points*9/45
+        finesse_lvl = max_points*0.95
+        advanced_lvl = max_points*0.80
+        proficient_lvl = max_points*0.60
+        developing_lvl = max_points*0.40
 
         if mode == 'Vanilla':
             if points > 15:
@@ -148,10 +148,10 @@ class Mastery(Plugin):
                 # result = "Overall programming competence: Basic"
                 competence = 'Basic'
         else:
-            #if points > finesse_lvl: --> FALTA POR AÑADIR
+            if points > finesse_lvl:
                 # result = "Overall programming competence: Finesse"
-                # competence = 'Finesse'
-            if points > advanced_lvl:
+                competence = 'Finesse'
+            elif points > advanced_lvl:
                 # result = "Overall programming competence: Advanced"
                 competence = 'Advanced'
             elif points > proficient_lvl:
